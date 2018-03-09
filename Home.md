@@ -2,7 +2,7 @@ Welcome to the ill-reports wiki!
 
 # Troubleshooting
 
-## I receive an SSL error message when I try to deploy the application locally.
+## I receive an SSL error message when I try to deploy the application.
 
 ```
 Caused by: javax.net.ssl.SSLHandshakeException: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
