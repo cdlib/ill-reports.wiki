@@ -4,7 +4,7 @@ Welcome to the ill-reports wiki!
 
 ## How do I configure JAVA_OPTS in Spring Boot?
 
-Create a file `ill-reports.conf` in the project directory. Spring Boot will look for this filename by default.
+(a) Create a file `ill-reports.conf` in the same directory as the executable JAR. Spring Boot will look for this filename by default.
 
 ```
 JAVA_OPTS="-Dserver.port=18443 -Dserver.insecure-redirect-port=443"
@@ -12,6 +12,8 @@ MODE=service
 PID_FOLDER=/path/to/pid
 LOG_FOLDER=/path/to/logs
 ```
+
+(b) In Netbeans, set the `-D...` arguments in Project > Run > Arguments.
 
 ## I receive an SSL error message when I try to deploy the application.
 
