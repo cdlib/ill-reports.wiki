@@ -4,7 +4,7 @@ Welcome to the ill-reports wiki!
 
 ## How do I configure JAVA_OPTS in Spring Boot?
 
-(a) Create a file `ill-reports.conf` in the same directory as the executable JAR. Spring Boot will look for this filename by default.
+(a) Create a file `ill-reports.conf` in the same directory as the executable JAR. By default, Spring Boot will look for the filename that matches the target JAR filename. See [the docs](https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html#deployment-script-customization-conf-file).
 
 ```
 JAVA_OPTS="-Dserver.port=18443 -Dserver.insecure-redirect-port=443"
