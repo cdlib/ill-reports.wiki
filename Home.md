@@ -28,3 +28,16 @@ Configure the trust store through JAVA_OPTS in `ill-reports.conf`:
 ```
 JAVA_OPTS="-Djavax.net.ssl.trustStore=/path/to/truststore.jks -Djavax.net.ssl.trustStorePassword=password -Djavax.net.ssl.trustStoreType=jks"
 ```
+
+## I receive a different kind of SSL error!
+
+ILL Reports tries to load a `ssl.properties` file from the working directory.
+
+```
+server.ssl.enabled=true
+server.ssl.key-store=/path/to/keystore/file
+server.ssl.key-store-password=password
+server.ssl.key-store-alias=alias
+```
+
+Again, you can copy this from the dev server for local configuration, but the certificate will not match your local domain name. You can add a security exception in your browser and get on with your life, or you can add a self-signed certificate in your key store.
