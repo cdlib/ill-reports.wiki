@@ -1,7 +1,7 @@
 In a nutshell:
 
     GET /ill/data/by-campus/{CAMPUS}/borrowing.{EXTENSION}?startDate={DATE}&endDate={DATE}
-    GET /ill/data/by-campus/{CAMPUS}/borrowing.{EXTENSION}?startDate={DATE}&endDate={DATE}
+    GET /ill/data/by-campus/{CAMPUS}/lending.{EXTENSION}?startDate={DATE}&endDate={DATE}
 
 Where campus can be one of:
 - `OELA` UCLA Document Delivery
