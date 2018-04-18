@@ -1,5 +1,15 @@
 ## How do I build and deploy ILL Reports for local development?
 
+## How do I connect to the MySQL Data Warehouse?
+
+The server connects to a MySQL database containing VDX data associated with UC campuses.
+You must define a properties file `jreport-jdbc.properties` in the working directory.
+- `jreport.jdbc.url` The JDBC URL of the database.
+- `jreport.jdbc.username` The database login.
+- `jreport.jdbc.password` The databaes password.
+
+You will also need to configure SSL. See [I receive an SSL error message when I try to deploy the application](#i-receive-an-ssl-error-message-when-i-try-to-deploy-the-application).
+
 ## How do I configure JAVA_OPTS in Spring Boot?
 
 (a) Create a file `ill-reports.conf` in the same directory as the executable JAR. By default, Spring Boot will look for the filename that matches the target JAR filename. See [the docs](https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html#deployment-script-customization-conf-file).
@@ -29,7 +39,7 @@ JAVA_OPTS="-Djavax.net.ssl.trustStore=/path/to/truststore.jks -Djavax.net.ssl.tr
 
 ## I receive a different kind of SSL error!
 
-ILL Reports tries to load a `ssl.properties` file from the working directory.
+ILL Reports tries to load a `ssl.properties` file with information about a key store from the working directory. This key store allows the application server to present a certificate to web browsers.
 
 ```
 server.ssl.enabled=true
