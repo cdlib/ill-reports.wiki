@@ -20,6 +20,8 @@ The application will not deploy successfully on run until you do a few more thin
 2. Setup a trust store containing the RDS certificate(s).
 3. Setup a key store for SSL.
 
+Then you should be able to use the application in your browser, visiting `https://localhost:18443/`.
+
 ## How do I connect to the MySQL Data Warehouse?
 
 You must define a properties file `jreport-jdbc.properties` in the working directory.
