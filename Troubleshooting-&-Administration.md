@@ -1,16 +1,24 @@
 ## Contents
 
-* [How do I build and deploy ILL Reports for local development?](#how-do-i-build-and-deploy-ill-reports-for-local-development)
+* [How do I build and run ILL Reports for local development?](#how-do-i-build-and-run-ill-reports-for-local-development)
 * [How do I connect to the MySQL Data Warehouse?](#how-do-i-connect-to-the-mysql-data-warehouse)
 * [How do I configure JAVA_OPTS in Spring Boot?](#how-do-i-configure-java_opts-in-spring-boot)
 * [I receive an SSL error message when I try to deploy the application.](#i-receive-an-ssl-error-message-when-i-try-to-deploy-the-application)
 * [I receive a different SSL error.](#i-receive-a-different-ssl-error)
 
-## How do I build and deploy ILL Reports for local development?
+## How do I build and run ILL Reports for local development?
 
-### First, you should build the project the project with Maven.
+First, you should build the project the project with Maven.
 
-`mvn install` or `Clean and Build` in NetBeans.
+`mvn install` or `Clean and Build` in NetBeans. Unit tests should pass. This will build an executable JAR file that includes an embedded Tomcat server.
+
+You can run the application with `java -Dserver.port=PORT_NUMBER -jar JAR_PATH` or `Run` in NetBeans. NetBeans will prompt you to select a main class. Choose [Application.java](https://github.com/cdlib/ill-reports/blob/develop/src/main/java/org/cdlib/ill/report/Application.java).
+
+The application will not deploy successfully on run until you do a few more things:
+
+1. Setup the JDBC properties to connect to Amazon RDS.
+2. Setup a trust store containing the RDS certificate(s).
+3. Setup a key store for SSL.
 
 ## How do I connect to the MySQL Data Warehouse?
 
