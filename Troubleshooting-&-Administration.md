@@ -2,7 +2,6 @@
 
 ## How do I connect to the MySQL Data Warehouse?
 
-The server connects to a MySQL database containing VDX data associated with UC campuses.
 You must define a properties file `jreport-jdbc.properties` in the working directory.
 - `jreport.jdbc.url` The JDBC URL of the database.
 - `jreport.jdbc.username` The database login.
