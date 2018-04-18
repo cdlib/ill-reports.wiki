@@ -1,0 +1,41 @@
+## How do I build and deploy ILL Reports for local development?
+
+## How do I configure JAVA_OPTS in Spring Boot?
+
+(a) Create a file `ill-reports.conf` in the same directory as the executable JAR. By default, Spring Boot will look for the filename that matches the target JAR filename. See [the docs](https://docs.spring.io/spring-boot/docs/current/reference/html/deployment-install.html#deployment-script-customization-conf-file).
+
+```
+JAVA_OPTS="-Dserver.port=18443 -Dserver.insecure-redirect-port=443"
+MODE=service
+PID_FOLDER=/path/to/pid
+LOG_FOLDER=/path/to/logs
+```
+
+(b) In Netbeans, set the `-D...` arguments in Project > Run > Arguments.
+
+## I receive an SSL error message when I try to deploy the application.
+
+```
+Caused by: javax.net.ssl.SSLHandshakeException: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+```
+
+You need your trust store to contain the SSL certificate for the MySQL database you are connecting to. If you're trying to run the application locally, you can copy the trust store from the dev server.
+
+Configure the trust store through JAVA_OPTS in `ill-reports.conf`:
+
+```
+JAVA_OPTS="-Djavax.net.ssl.trustStore=/path/to/truststore.jks -Djavax.net.ssl.trustStorePassword=password -Djavax.net.ssl.trustStoreType=jks"
+```
+
+## I receive a different kind of SSL error!
+
+ILL Reports tries to load a `ssl.properties` file from the working directory.
+
+```
+server.ssl.enabled=true
+server.ssl.key-store=/path/to/keystore/file
+server.ssl.key-store-password=password
+server.ssl.key-store-alias=alias
+```
+
+Again, you can copy this from the dev server for local configuration, but the certificate will not match your local domain name. You can add a security exception in your browser and get on with your life, or you can add a self-signed certificate in your key store.
