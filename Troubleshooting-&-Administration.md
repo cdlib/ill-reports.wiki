@@ -1,3 +1,11 @@
+## Contents
+
+* [How do I build and deploy ILL Reports for local development?](#how-do-i-build-and-deploy-ill-reports-for-local-development)
+* [How do I connect to the MySQL Data Warehouse?](#how-do-i-connect-to-the-mysql-data-warehouse)
+* [How do I configure JAVA_OPTS in Spring Boot?](#how-do-i-configure-java_opts-in-spring-boot)
+* [I receive an SSL error message when I try to deploy the application.](#i-receive-an-ssl-error-message-when-i-try-to-deploy-the-application)
+* [I receive a different SSL error.](#i-receive-a-different-ssl-error)
+
 ## How do I build and deploy ILL Reports for local development?
 
 ## How do I connect to the MySQL Data Warehouse?
@@ -36,7 +44,7 @@ Configure the trust store through JAVA_OPTS in `ill-reports.conf`:
 JAVA_OPTS="-Djavax.net.ssl.trustStore=/path/to/truststore.jks -Djavax.net.ssl.trustStorePassword=password -Djavax.net.ssl.trustStoreType=jks"
 ```
 
-## I receive a different kind of SSL error!
+## I receive a different SSL error.
 
 ILL Reports tries to load a `ssl.properties` file with information about a key store from the working directory. This key store allows the application server to present a certificate to web browsers.
 
