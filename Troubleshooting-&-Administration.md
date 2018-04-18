@@ -8,6 +8,10 @@
 
 ## How do I build and deploy ILL Reports for local development?
 
+### First, you should build the project the project with Maven.
+
+`mvn install` or `Clean and Build` in NetBeans.
+
 ## How do I connect to the MySQL Data Warehouse?
 
 You must define a properties file `jreport-jdbc.properties` in the working directory.
