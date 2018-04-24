@@ -3,7 +3,7 @@ In a nutshell:
     GET /ill/data/by-campus/{CAMPUS}/borrowing.{EXTENSION}?startDate={DATE}&endDate={DATE}
     GET /ill/data/by-campus/{CAMPUS}/lending.{EXTENSION}?startDate={DATE}&endDate={DATE}
 
-Where campus can be one of:
+Where {CAMPUS} can be one of:
 - `OELA` UCLA Document Delivery
 - `NRLF` Northern Regional Library Facility
 - `SRLF` Southern Regional Library Facility
