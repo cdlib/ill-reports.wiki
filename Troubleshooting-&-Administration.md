@@ -1,6 +1,7 @@
 ## Contents
 
 * [How do I build and run ILL Reports for local development?](#how-do-i-build-and-run-ill-reports-for-local-development)
+* [How do I set the application profile?](#how-do-i-set-the-application-profile)
 * [How do I connect to the MySQL Data Warehouse?](#how-do-i-connect-to-the-mysql-data-warehouse)
 * [How do I configure JAVA_OPTS in Spring Boot?](#how-do-i-configure-java_opts-in-spring-boot)
 * [I receive an SSL error message when I try to deploy the application.](#i-receive-an-ssl-error-message-when-i-try-to-deploy-the-application)
@@ -21,6 +22,14 @@ The application will not deploy successfully on run until you do a few more thin
 3. Setup a key store for SSL.
 
 Then you should be able to use the application in your browser, visiting `https://localhost:18443/`.
+
+## How do I set the application profile?
+
+With a spring property. This is defaulted in application.properties to `dev`.
+
+You can override it with a JVM arg:
+
+`-Dspring.profiles.active=` and choose `dev`, `stg`, or `prd`.
 
 ## How do I connect to the MySQL Data Warehouse?
 
