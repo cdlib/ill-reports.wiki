@@ -24,4 +24,4 @@ Where `EXTENSION` can be one of:
 - `json` _application/json_
 - `xml` _application/xml_
 
-Where `DATE` is formatted `yyyy-MM-dd`. For example, `2017-12-31`.
+Where `DATE` is formatted `yyyy-MM-dd`. For example, `2017-12-31`. Start and end dates are both optional.
